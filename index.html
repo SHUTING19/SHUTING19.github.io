@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高中物理｜學習單・簡報・補充講義・互動模擬</title>
+<style>
+:root{--ink:#16324f;--teal:#0e9b8a;--orange:#f2762e;--sun:#ffb703;--paper:#fffdf6;--muted:#5b7285;--line:#dce9ec}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+ background:linear-gradient(rgba(14,155,138,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(14,155,138,.07) 1px,transparent 1px),var(--paper);
+ background-size:28px 28px}
+main{max-width:1020px;margin:auto;padding:48px 22px 64px}
+header{display:flex;gap:36px;align-items:center;justify-content:space-between}
+.head-text{flex:1 1 auto;min-width:0}
+.head-art{flex:0 0 300px}
+.head-art svg{width:100%;height:auto;display:block}
+@media(max-width:760px){header{flex-direction:column;align-items:flex-start}.head-art{flex:none;width:min(300px,80vw)}}
+.eyebrow{color:var(--teal);font-weight:700;letter-spacing:.14em;font-size:14px}
+h1{font-size:clamp(36px,6vw,56px);margin:8px 0 12px;line-height:1.18}
+h1 .hl{color:var(--orange)}
+.sub{color:var(--muted);font-size:17.5px;line-height:1.85;margin:0;max-width:600px}
+.formula-strip{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:24px;font-family:Georgia,serif;font-style:italic;color:#7fa3ad;font-size:16.5px}
+.formula-strip b{color:var(--teal)}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin:38px 0 8px}
+nav a{text-decoration:none;color:#33536e;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:7px 16px;font-weight:600}
+nav a.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.book{margin-top:44px}
+.book-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px 14px;border-bottom:2.5px solid var(--ink);padding-bottom:10px}
+.book-head h2{margin:0;font-size:30px}
+.book-sub{color:var(--muted);font-size:17px}
+.badge{margin-left:auto;background:#eef3f4;color:#8aa0ac;border-radius:99px;padding:2px 12px;font-size:13.5px}
+.badge.now{background:#fff1e6;color:#c85a17;font-weight:700}
+.topics{color:#33536e;line-height:1.9;font-size:16.5px;margin:16px 0 4px}
+.pending{color:#93aebb;margin:0;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:22px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:20px 22px 16px;position:relative;overflow:hidden;box-shadow:0 6px 18px rgba(22,50,79,.05)}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--teal)}
+.card:nth-child(2)::before{background:var(--orange)}.card:nth-child(3)::before{background:var(--sun)}
+.card:nth-child(4)::before{background:#4c8dff}.card:nth-child(5)::before{background:#8b5cf6}.card:nth-child(6)::before{background:#e5484d}
+.no{color:var(--teal);font-weight:700;letter-spacing:.08em;font-size:14px}
+.card h3{margin:6px 0 4px;font-size:23px}
+.f{font-family:Georgia,serif;font-style:italic;color:#93aebb;font-size:15.5px;margin-bottom:10px}
+ul{list-style:none;padding:0;margin:0;line-height:2.1;color:#33536e}
+ul li::before{content:"▸ ";color:var(--orange);font-weight:700}
+.card a{color:#0b7c6e;font-weight:700}
+.tag{display:inline-block;margin-left:8px;padding:0 10px;border-radius:99px;background:#e6f5f2;color:#0b7c6e;font-size:13px;line-height:1.75}
+.tag.wait{background:#f1f4f5;color:#8aa0ac}
+.note{margin-top:40px;background:#fff7e8;border:1.5px dashed #f0c98a;padding:16px 20px;border-radius:14px;line-height:1.85;color:#6b5a33}
+footer{margin-top:30px;color:#9db4bd;font-size:14px;line-height:1.8}
+</style></head><body><main>
+<header>
+ <div class="head-text">
+  <div class="eyebrow">高中物理 · 108 課綱</div>
+  <h1>先猜，再看。<br>把公式變成<span class="hl">看得見的現象</span>。</h1>
+  <p class="sub">依 108 課綱冊別與章節，整理學習單、簡報、補充講義與互動模擬。每一章先動手猜比例，再打開模擬驗證——物理人的習慣，是先有預測，再看證據。</p>
+  <div class="formula-strip"><span><b>v</b> = v₀ + at</span><span><b>F</b> = ma</span><span><b>T²</b> ∝ r³</span><span><b>F</b> = GMm/r²</span><span><b>W</b> = ΔE<sub>k</sub></span></div>
+ </div>
+ <div class="head-art" aria-hidden="true">
+  <svg viewBox="0 0 300 210">
+   <ellipse cx="150" cy="105" rx="136" ry="70" fill="none" stroke="#0e9b8a" stroke-width="2.5" stroke-dasharray="7 6" transform="rotate(-14 150 105)"/>
+   <circle cx="98" cy="122" r="17" fill="#ffb703"/>
+   <circle cx="98" cy="122" r="25" fill="none" stroke="#ffb703" stroke-width="2" opacity=".45"/>
+   <circle cx="250" cy="58" r="10" fill="#4c8dff"/>
+   <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#f2762e"/></marker></defs>
+   <line x1="250" y1="58" x2="280" y2="36" stroke="#f2762e" stroke-width="3.5" marker-end="url(#ah)"/>
+   <text x="150" y="202" text-anchor="middle" font-size="15" fill="#5b7285" font-style="italic" font-family="Georgia">F = GMm / r²</text>
+  </svg>
+ </div>
+</header>
+<nav><a href="#物理（全）" class="">物理（全）</a><a href="#選修物理一" class="on">選修物理一</a><a href="#選修物理二" class="">選修物理二</a><a href="#選修物理三" class="">選修物理三</a><a href="#選修物理四" class="">選修物理四</a><a href="#選修物理五" class="">選修物理五</a></nav>
+<section class="book" id="物理（全）"><div class="book-head"><h2>物理（全）</h2><span class="book-sub">必修物理</span><span class="badge">待建置</span></div><p class="topics">物質間的基本交互作用・物體的運動・電與磁・能量・量子現象</p><p class="pending">學習單、簡報、補充講義與互動模擬將依章節陸續放上。</p></section><section class="book" id="選修物理一"><div class="book-head"><h2>選修物理一</h2><span class="book-sub">力學一 · 龍騰版章序</span><span class="badge now">目前建置中</span></div><div class="grid"><article class="card"><div class="no">第 1 章</div><h3>測量與不確定度</h3><div class="f">Δx / x · 有效數字</div><ul><li>學習單<span class="tag wait">待製作</span></li><li>簡報<span class="tag wait">預留</span></li><li>補充講義<span class="tag wait">預留</span></li><li>互動模擬<span class="tag wait">待補</span></li></ul></article><article class="card"><div class="no">第 2 章</div><h3>直線運動</h3><div class="f">x = v₀t + ½at²</div><ul><li>學習單<span class="tag ">學生版待確認</span></li><li>簡報<span class="tag wait">預留</span></li><li>補充講義<span class="tag wait">預留</span></li><li>互動模擬<span class="tag wait">待補</span></li></ul></article><article class="card"><div class="no">第 3 章</div><h3>平面運動</h3><div class="f">vₓ 不變，v_y 受 g 支配</div><ul><li>學習單<span class="tag ">學生版待確認</span></li><li>簡報<span class="tag wait">預留</span></li><li>補充講義<span class="tag wait">預留</span></li><li>互動模擬<span class="tag wait">待補</span></li></ul></article><article class="card"><div class="no">第 4 章</div><h3>牛頓運動定律</h3><div class="f">ΣF = ma</div><ul><li>學習單<span class="tag ">學生版待確認</span></li><li>簡報<span class="tag wait">預留</span></li><li>補充講義<span class="tag wait">預留</span></li><li>互動模擬<span class="tag wait">待補</span></li></ul></article><article class="card"><div class="no">第 5 章</div><h3>週期運動</h3><div class="f">a<sub>c</sub> = v²/r · T = 2π√(m/k)</div><ul><li>學習單<span class="tag wait">待製作</span></li><li>簡報<span class="tag wait">預留</span></li><li>補充講義<span class="tag wait">預留</span></li><li>互動模擬<span class="tag wait">待補</span></li></ul></article><article class="card"><div class="no">第 6 章</div><h3>萬有引力</h3><div class="f">T² ∝ a³ · GMm/r² = mv²/r</div><ul><li>學習單<span class="tag ">克卜勒複習＋人造衛星</span></li><li>簡報<span class="tag wait">預留</span></li><li>補充講義<span class="tag wait">預留</span></li><li>互動模擬 <a href="simulations/kepler-ellipse.html">克卜勒橢圓軌道</a>・<a href="simulations/satellite-orbit.html">人造衛星軌道</a></li></ul></article></div></section><section class="book" id="選修物理二"><div class="book-head"><h2>選修物理二</h2><span class="book-sub">力學二與熱學</span><span class="badge">待建置</span></div><p class="topics">動量與角動量・牛頓運動定律的應用・功與動能・位能與力學能守恆・熱學</p><p class="pending">學習單、簡報、補充講義與互動模擬將依章節陸續放上。</p></section><section class="book" id="選修物理三"><div class="book-head"><h2>選修物理三</h2><span class="book-sub">波動、光及聲音</span><span class="badge">待建置</span></div><p class="topics">波動・聲波・光的折射及其應用・光的干涉與繞射</p><p class="pending">學習單、簡報、補充講義與互動模擬將依章節陸續放上。</p></section><section class="book" id="選修物理四"><div class="book-head"><h2>選修物理四</h2><span class="book-sub">電磁現象一</span><span class="badge">待建置</span></div><p class="topics">靜電學・電流的磁效應・電磁感應</p><p class="pending">學習單、簡報、補充講義與互動模擬將依章節陸續放上。</p></section><section class="book" id="選修物理五"><div class="book-head"><h2>選修物理五</h2><span class="book-sub">電磁現象二與量子現象</span><span class="badge">待建置</span></div><p class="topics">電流與電路・近代物理的重大發現・原子結構與原子核</p><p class="pending">學習單、簡報、補充講義與互動模擬將依章節陸續放上。</p></section>
+<p class="note">公開版只放學生版學習單、學生可看的簡報與補充講義、互動模擬；教師版、答案與講稿不放上公開網站。</p>
+<footer>量測、作圖、找比例——physics is what you do with a ruler and a guess.</footer>
+</main></body></html>
