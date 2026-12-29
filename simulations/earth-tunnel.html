@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>地心隧道與球殼定理模擬｜選修物理一 第 6 章</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#e9eff6;--panel:#fff;--ink:#123a5f;--soft:#4a6480;--teal:#0e7c86;--tealbg:#e0f2f3;--orange:#d96c1e;--orangebg:#fdf0e3;--line:#cfdde9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+main{max-width:1320px;margin:0 auto;padding:28px}
+.eyebrow{font-size:17px;font-weight:700;letter-spacing:.14em;color:var(--teal);margin:0 0 6px}
+h1{font-size:clamp(34px,4.6vw,54px);font-weight:900;margin:0;line-height:1.15}
+.sub{font-size:20px;color:var(--soft);line-height:1.6;margin:10px 0 22px}
+.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:start}@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.stage{background:radial-gradient(120% 120% at 50% 30%,#17365e,#071426 75%);border-radius:22px;padding:18px;box-shadow:0 10px 34px rgba(18,58,95,.15)}
+canvas{display:block;width:100%;aspect-ratio:4/3}
+.bar{display:flex;justify-content:space-between;align-items:center;color:#eaf4ff;padding:8px 4px 2px;flex-wrap:wrap;gap:12px}
+.bar b{font-size:22px}button{font-family:inherit;cursor:pointer}
+.pause{min-height:48px;padding:10px 22px;border-radius:999px;border:1.5px solid #dcebfb88;background:transparent;color:#eaf4ff;font-size:18px;font-weight:700}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px 28px;box-shadow:0 10px 34px rgba(18,58,95,.1)}
+.panel+.panel{margin-top:22px}.panel h2{font-size:22px;font-weight:900;margin:0 0 16px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.tab{min-height:62px;border-radius:16px;border:2px solid var(--line);background:#f2f7fb;color:var(--ink);font-size:20px;font-weight:700}
+.tab[aria-pressed="true"]{background:var(--tealbg);border-color:var(--teal);color:var(--teal)}
+label{font-size:19px;font-weight:700;display:flex;justify-content:space-between}label output{color:var(--teal);font-weight:900}
+input[type=range]{width:100%;height:44px;accent-color:var(--teal)}
+.read{font-size:20px;line-height:1.75;background:#f2f7fb;border-radius:16px;padding:16px 20px;margin-top:14px}
+.read b{color:var(--orange)}
+.q{border-top:1px solid var(--line);padding:16px 0 4px}.q p{font-size:20px;line-height:1.6;margin:0 0 10px}
+.reveal{min-height:48px;padding:10px 20px;border-radius:999px;border:0;background:var(--orange);color:#fff;font-size:18px;font-weight:700}
+.ans{display:none;font-size:19px;line-height:1.7;background:var(--orangebg);border-radius:14px;padding:14px 18px;margin-top:12px}
+.ans.show{display:block}
+</style></head><body><main>
+<p class="eyebrow">選修物理一 · 第 6 章 萬有引力</p>
+<h1>地心隧道 ＝ 參考圓投影</h1>
+<p class="sub">隧道裡的物體和貼地衛星的投影，永遠在同一個位置——同一個簡諧運動，週期同為約 84 分鐘。</p>
+<div class="layout">
+<section class="stage"><canvas id="cv" width="960" height="720"></canvas>
+<div class="bar"><b id="stageName">地心隧道與貼地衛星投影</b><button class="pause" id="pauseBtn">暫停</button></div></section>
+<div>
+<section class="panel"><h2>模式</h2>
+<div class="tabs">
+<button class="tab" id="tabTunnel" aria-pressed="true">地心隧道</button>
+<button class="tab" id="tabFr" aria-pressed="false">薄球殼 vs 實心球 F–r</button>
+</div>
+<div id="tunnelCtl">
+<label>播放速度 <output id="speedOut">1.0×</output></label>
+<input type="range" id="speed" min="0.2" max="3" step="0.1" value="1"/>
+<div class="read" id="tunnelRead"></div>
+</div>
+<div id="frCtl" hidden>
+<label>距球心 r <output id="rOut">0.50 R</output></label>
+<input type="range" id="rSlider" min="0" max="2" step="0.01" value="0.5"/>
+<div class="read" id="frRead"></div>
+</div>
+</section>
+<section class="panel"><h2>先猜再看</h2>
+<div class="q"><p>1. 在均勻薄球殼內部任意處，重力是多少？靠近殼壁會變大嗎？</p>
+<button class="reveal">揭曉</button><div class="ans">處處為 <b>0</b>，靠近殼壁也不會變大——雙錐面兩側的引力恰好抵消（球殼定理）。</div></div>
+<div class="q"><p>2. 均勻實心球內部 r = R/2 處，重力是地表值的幾倍？</p>
+<button class="reveal">揭曉</button><div class="ans"><b>1/2 倍</b>。球內 F = (GMm/R³) r，與 r 成正比；r = R/2 時 F = (1/2) GMm/R²。</div></div>
+<div class="q"><p>3. 地心隧道物體的週期，和貼地衛星比，誰比較長？</p>
+<button class="reveal">揭曉</button><div class="ans"><b>一樣長</b>，都是 T = 2π√(R/g₀) ≈ 84 分鐘。隧道物體正是貼地衛星在直徑上的投影（參考圓），單程約 42 分鐘、中心速率約 7.9 km/s。</div></div>
+</section>
+</div></div></main>
+<script>
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let mode='tunnel',playing=true,t=0,last=performance.now();
+const $=id=>document.getElementById(id);
+$('pauseBtn').onclick=()=>{playing=!playing;$('pauseBtn').textContent=playing?'暫停':'播放';};
+$('tabTunnel').onclick=()=>setMode('tunnel');$('tabFr').onclick=()=>setMode('fr');
+function setMode(m){mode=m;$('tabTunnel').setAttribute('aria-pressed',m==='tunnel');$('tabFr').setAttribute('aria-pressed',m==='fr');
+$('tunnelCtl').hidden=m!=='tunnel';$('frCtl').hidden=m!=='fr';
+$('stageName').textContent=m==='tunnel'?'地心隧道與貼地衛星投影':'重力 F 與距離 r 的關係';draw();}
+$('speed').oninput=e=>$('speedOut').textContent=(+e.target.value).toFixed(1)+'×';
+$('rSlider').oninput=()=>draw();
+document.querySelectorAll('.reveal').forEach(b=>b.onclick=()=>{b.nextElementSibling.classList.toggle('show');});
+function arrow(x1,y1,x2,y2,color,w){ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+const a=Math.atan2(y2-y1,x2-x1),s=16;ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-s*Math.cos(a-.45),y2-s*Math.sin(a-.45));ctx.lineTo(x2-s*Math.cos(a+.45),y2-s*Math.sin(a+.45));ctx.closePath();ctx.fill();}
+function text(s,x,y,size,color,align='center',weight=700){ctx.fillStyle=color;ctx.font=`${weight} ${size}px "Noto Sans TC",sans-serif`;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(s,x,y);}
+function drawTunnel(){
+ const cx=480,cy=380,R=270,w=2*Math.PI/14; // 14 s per cycle on screen
+ const th=w*t, x=R*Math.cos(th), sx=cx+x, sy=cy-R*Math.sin(th);
+ ctx.clearRect(0,0,960,720);
+ // earth
+ const g=ctx.createRadialGradient(cx-80,cy-90,40,cx,cy,R);g.addColorStop(0,'#3d7ea6');g.addColorStop(1,'#1d4e6b');
+ ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fill();
+ ctx.strokeStyle='#9fd8e8';ctx.lineWidth=3;ctx.stroke();
+ // reference circle (dashed, same R)
+ ctx.setLineDash([10,10]);ctx.strokeStyle='#ffd166';ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.stroke();ctx.setLineDash([]);
+ // tunnel
+ ctx.strokeStyle='#eaf4ff';ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(cx-R,cy);ctx.lineTo(cx+R,cy);ctx.stroke();
+ // projection line satellite -> tunnel point (scaled to orbit radius for drawing, x identical in model)
+ const ox=sx, oy=sy;
+ ctx.setLineDash([7,8]);ctx.strokeStyle='#ffd166';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(ox,cy);ctx.stroke();ctx.setLineDash([]);
+ // satellite
+ ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(ox,oy,15,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();
+ text('貼地衛星（參考圓）',ox,oy-42,26,'#ffd166');
+ // tunnel object at projection x (model x = R cos; drawn at orbit x to show alignment)
+ const px=sx;
+ ctx.fillStyle='#ff8c42';ctx.beginPath();ctx.arc(px,cy,16,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();
+ text('隧道物體',px,cy+46,26,'#ffb27d');
+ // force arrow toward center, length prop to |x|
+ if(Math.abs(px-cx)>24){const dir=px>cx?-1:1,len=Math.min(120,Math.abs(px-cx)*0.45);
+ arrow(px+dir*22,cy-34,px+dir*(22+len),cy-34,'#ff6b6b',6);text('F',px+dir*(40+len/2),cy-66,28,'#ff9a9a');}
+ ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(cx,cy,6,0,7);ctx.fill();text('O',cx,cy-30,26,'#eaf4ff');
+ text('x = R cos ωt',cx,672,30,'#eaf4ff');
+ const frac=Math.abs(Math.cos(th)), spd=Math.abs(Math.sin(th));
+ $('tunnelRead').innerHTML=`位置 |x| = <b>${frac.toFixed(2)} R</b>，重力 F = (GMm/R³)|x|，指向球心<br>`+
+ `速率 = <b>${(7.9*spd).toFixed(1)} km/s</b>（中心最大 7.9 km/s）<br>`+
+ `週期 T = 2π√(R/g₀) ≈ <b>84 分鐘</b>，單程約 42 分鐘——與貼地衛星相同`;
+}
+function drawFr(){
+ const r=+$('rSlider').value;ctx.clearRect(0,0,960,720);
+ const x0=150,y0=600,x1=880,y1=110; // plot area; r:0..2 -> x, F:0..1.15 -> y
+ const X=v=>x0+(x1-x0)*v/2, Y=v=>y0-(y0-y1)*v/1.15;
+ // axes
+ arrow(x0,y0,x1+24,y0,'#eaf4ff',4);arrow(x0,y0,x0,y1-30,'#eaf4ff',4);
+ text('重力 F',x0+30,y1-58,32,'#eaf4ff','left',900);           // horizontal, above axis (per teacher's correction)
+ text('r',x1+8,y0+44,32,'#eaf4ff');
+ text('GMm/R²',x0-14,Y(1),28,'#ffd166','right');              // formula value at top, no 1.0 / 0.5
+ ctx.setLineDash([6,8]);ctx.strokeStyle='#ffffff55';ctx.lineWidth=2;
+ ctx.beginPath();ctx.moveTo(x0,Y(1));ctx.lineTo(X(1),Y(1));ctx.stroke();ctx.setLineDash([]);
+ [0,1,2].forEach(v=>{text(v===0?'0':v===1?'R':'2R',X(v),y0+40,28,'#eaf4ff');
+ ctx.strokeStyle='#ffffff88';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(v),y0);ctx.lineTo(X(v),y0+10);ctx.stroke();});
+ const Fshell=v=>v<1?0:1/(v*v), Fsolid=v=>v<1?v:1/(v*v);
+ // solid ball curve (teal)
+ ctx.strokeStyle='#2bb3bf';ctx.lineWidth=6;ctx.beginPath();
+ for(let v=0;v<=2.001;v+=0.01){const px=X(v),py=Y(Fsolid(v));v===0?ctx.moveTo(px,py):ctx.lineTo(px,py);}ctx.stroke();
+ // thin shell curve (orange): 0 inside, jump at R, then same outside
+ ctx.strokeStyle='#ff8c42';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(X(0),Y(0));ctx.lineTo(X(1),Y(0));ctx.stroke();
+ ctx.setLineDash([8,8]);ctx.beginPath();ctx.moveTo(X(1),Y(0));ctx.lineTo(X(1),Y(1));ctx.stroke();ctx.setLineDash([]);
+ ctx.beginPath();for(let v=1;v<=2.001;v+=0.01){const px=X(v),py=Y(Fshell(v));v===1?ctx.moveTo(px,py):ctx.lineTo(px,py);}ctx.stroke();
+ text('均勻實心球',X(0.42),Y(0.62),30,'#2bb3bf');
+ text('均勻薄球殼',X(0.5),Y(0)+44,30,'#ffb27d');
+ text('殼內 F = 0',X(0.5),Y(0)+86,26,'#ffb27d');
+ // current r marker
+ ctx.setLineDash([7,8]);ctx.strokeStyle='#ffd166';ctx.lineWidth=3;
+ ctx.beginPath();ctx.moveTo(X(r),y0);ctx.lineTo(X(r),y1);ctx.stroke();ctx.setLineDash([]);
+ [[Fsolid(r),'#2bb3bf'],[Fshell(r),'#ff8c42']].forEach(([f,c])=>{ctx.fillStyle=c;ctx.beginPath();ctx.arc(X(r),Y(f),11,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();});
+ $('rOut').textContent=r.toFixed(2)+' R';
+ const fmt=f=>f===0?'0':f.toFixed(2)+' × GMm/R²';
+ $('frRead').innerHTML=`r = <b>${r.toFixed(2)} R</b><br>薄球殼：F = <b>${fmt(Fshell(r))}</b>${r<1?'（殼內處處為零）':''}<br>`+
+ `實心球：F = <b>${fmt(Fsolid(r))}</b>${r<1?'（與 r 成正比）':'（球外如質點）'}`;
+}
+function draw(){mode==='tunnel'?drawTunnel():drawFr();}
+function loop(now){const dt=(now-last)/1000;last=now;
+ if(playing&&mode==='tunnel'){t+=dt*(+$('speed').value);drawTunnel();}
+ requestAnimationFrame(loop);}
+draw();requestAnimationFrame(loop);
+</script></body></html>
