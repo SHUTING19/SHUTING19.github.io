@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>線上閱覽｜高中物理</title>
+<style>
+:root{--ink:#16324f;--teal:#0e9b8a;--paper:#fffdf6}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--paper);color:var(--ink)}
+header{display:flex;align-items:center;gap:16px;padding:12px 20px;border-bottom:2px solid #dce9ec}
+header a{color:var(--teal);font-weight:700;text-decoration:none;font-size:17px}
+header h1{font-size:19px;margin:0}
+.note{margin-left:auto;font-size:14px;color:#5b7285}
+iframe{display:block;width:100%;height:calc(100vh - 57px);border:0}
+</style></head>
+<body oncontextmenu="return false">
+<header><a href="index.html">← 回首頁</a><h1 id="title">線上閱覽</h1><span class="note">本檔案僅供線上閱覽</span></header>
+<iframe id="frame" title="線上閱覽"></iframe>
+<script>
+var params=new URLSearchParams(location.search);
+var file=params.get('file')||'';
+var name=params.get('name')||'線上閱覽';
+document.getElementById('title').textContent=name;
+document.title=name+'｜高中物理';
+if(/^(handouts|worksheets|slides)\/[a-z0-9-]+\.pdf$/.test(file)){
+  document.getElementById('frame').src=file+'#toolbar=0&navpanes=0&scrollbar=1';
+}
+document.addEventListener('keydown',function(e){
+  if((e.ctrlKey||e.metaKey)&&['s','p'].indexOf(e.key.toLowerCase())>=0){e.preventDefault();}
+});
+</script>
+</body></html>
