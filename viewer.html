@@ -5,27 +5,47 @@
 <style>
 :root{--ink:#16324f;--teal:#0e9b8a;--paper:#fffdf6}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--paper);color:var(--ink)}
-header{display:flex;align-items:center;gap:16px;padding:12px 20px;border-bottom:2px solid #dce9ec}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:#3a3f44;color:var(--ink);-webkit-user-select:none;user-select:none}
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:16px;padding:12px 20px;background:var(--paper);border-bottom:2px solid #dce9ec}
 header a{color:var(--teal);font-weight:700;text-decoration:none;font-size:17px}
 header h1{font-size:19px;margin:0}
 .note{margin-left:auto;font-size:14px;color:#5b7285}
-iframe{display:block;width:100%;height:calc(100vh - 57px);border:0}
+#pages{padding:24px 12px 40px;display:flex;flex-direction:column;align-items:center;gap:24px}
+#pages canvas{max-width:min(920px,96vw);width:100%;height:auto;background:#fff;box-shadow:0 4px 24px rgba(0,0,0,.35);pointer-events:none}
+#msg{color:#fff;font-size:18px;padding:40px}
+@media print{body{display:none}}
 </style></head>
 <body oncontextmenu="return false">
 <header><a href="index.html">← 回首頁</a><h1 id="title">線上閱覽</h1><span class="note">本檔案僅供線上閱覽</span></header>
-<iframe id="frame" title="線上閱覽"></iframe>
+<div id="pages"><div id="msg">載入中…</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 var params=new URLSearchParams(location.search);
 var file=params.get('file')||'';
 var name=params.get('name')||'線上閱覽';
 document.getElementById('title').textContent=name;
 document.title=name+'｜高中物理';
-if(/^(handouts|worksheets|slides)\/[a-z0-9-]+\.pdf$/.test(file)){
-  document.getElementById('frame').src=file+'#toolbar=0&navpanes=0&scrollbar=1';
-}
+document.addEventListener('contextmenu',function(e){e.preventDefault();});
 document.addEventListener('keydown',function(e){
   if((e.ctrlKey||e.metaKey)&&['s','p'].indexOf(e.key.toLowerCase())>=0){e.preventDefault();}
 });
+if(/^(handouts|worksheets|slides)\/[a-z0-9-]+\.pdf$/.test(file)){
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  pdfjsLib.getDocument(file).promise.then(function(pdf){
+    var box=document.getElementById('pages'); box.innerHTML='';
+    var chain=Promise.resolve();
+    for(var i=1;i<=pdf.numPages;i++)(function(n){
+      chain=chain.then(function(){return pdf.getPage(n);}).then(function(page){
+        var scale=2.2, vp=page.getViewport({scale:scale});
+        var c=document.createElement('canvas'); c.width=vp.width; c.height=vp.height;
+        box.appendChild(c);
+        return page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+      });
+    })(i);
+    return chain;
+  }).catch(function(){document.getElementById('msg').textContent='檔案載入失敗，請回首頁重新點選。';});
+}else{
+  document.getElementById('msg').textContent='找不到檔案，請回首頁重新點選。';
+}
 </script>
 </body></html>
