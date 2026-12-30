@@ -147,4 +147,4 @@ function loop(now){const dt=(now-last)/1000;last=now;
  if(playing&&mode==='tunnel'){t+=dt*(+$('speed').value);drawTunnel();}
  requestAnimationFrame(loop);}
 draw();requestAnimationFrame(loop);
-</script></body></html>
+</script><script>document.addEventListener("contextmenu",function(e){e.preventDefault();});</script></body></html>
